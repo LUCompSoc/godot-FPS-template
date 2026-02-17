@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://bfstw73y30due"]
+
+[ext_resource type="PackedScene" uid="uid://c3rnr73eysm70" path="res://assets/weapons/bullet/character-oobi.fbx" id="1_5ur70"]
+[ext_resource type="Script" uid="uid://btbgbcjx7t6m7" path="res://game_scene/enemies/enemy_oobi.gd" id="1_uuvj6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uuvj6"]
+radius = 0.3
+height = 0.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qwt2v"]
+radius = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uuvj6"]
+radius = 0.9123153
+
+[node name="EnemyOobi" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "find_path_timer")]
+script = ExtResource("1_uuvj6")
+nav_agent = NodePath("NavigationAgent3D")
+find_path_timer = NodePath("RefreshNavTimer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34422386, 0)
+shape = SubResource("CapsuleShape3D_uuvj6")
+
+[node name="character-oobi" parent="." instance=ExtResource("1_5ur70")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+radius = 3.0
+debug_enabled = true
+
+[node name="RefreshNavTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="AttackDetect" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackDetect"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4023491, -0.55010515)
+shape = SubResource("SphereShape3D_qwt2v")
+
+[node name="PlayerDetectBox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetectBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_uuvj6")
+
+[connection signal="timeout" from="RefreshNavTimer" to="." method="_on_refresh_nav_timer_timeout"]
+[connection signal="body_entered" from="AttackDetect" to="." method="_on_attack_detect_body_entered"]
+[connection signal="body_exited" from="AttackDetect" to="." method="_on_attack_detect_body_exited"]
+[connection signal="body_entered" from="PlayerDetectBox" to="." method="_on_player_detect_box_body_entered"]
+[connection signal="body_exited" from="PlayerDetectBox" to="." method="_on_player_detect_box_body_exited"]

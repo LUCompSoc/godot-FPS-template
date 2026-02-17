@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://mxmg543hngvc"]
+
+[ext_resource type="Script" uid="uid://d87xjtcwrnsh" path="res://game_scene/weapons/bullet.gd" id="1_dfq6b"]
+[ext_resource type="PackedScene" uid="uid://wc236m47ghnm" path="res://assets/weapons/bullet/bullet-foam-tip.fbx" id="2_dfq6b"]
+
+[node name="Bullet" type="Node3D"]
+script = ExtResource("1_dfq6b")
+
+[node name="bullet-foam-tip" parent="." instance=ExtResource("2_dfq6b")]
+transform = Transform3D(-5, 4.371139e-07, 0, 1.9106854e-14, 2.1855695e-07, -5, -4.371139e-07, -5, -2.1855695e-07, 0, 0, 0.1384926)
