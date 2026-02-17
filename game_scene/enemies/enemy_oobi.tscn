@@ -1,51 +1,88 @@
-[gd_scene load_steps=6 format=3 uid="uid://bfstw73y30due"]
+[gd_scene load_steps=11 format=3 uid="uid://bfstw73y30due"]
 
 [ext_resource type="PackedScene" uid="uid://c3rnr73eysm70" path="res://assets/weapons/bullet/character-oobi.fbx" id="1_5ur70"]
 [ext_resource type="Script" uid="uid://btbgbcjx7t6m7" path="res://game_scene/enemies/enemy_oobi.gd" id="1_uuvj6"]
+[ext_resource type="Script" uid="uid://c065svh8f62c4" path="res://custom_utilities/custom_script/custom_hitbox.gd" id="3_qwt2v"]
+[ext_resource type="Script" uid="uid://bx2vb67a5bdd1" path="res://custom_utilities/components/health_component.gd" id="3_v4vrm"]
+[ext_resource type="Script" uid="uid://dix3udrldd1v7" path="res://custom_utilities/custom_script/custom_hurtbox.gd" id="5_uceqo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uuvj6"]
 radius = 0.3
 height = 0.7
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_qwt2v"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_v4vrm"]
 radius = 0.4
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_uuvj6"]
 radius = 0.9123153
 
-[node name="EnemyOobi" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "find_path_timer")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_qwt2v"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_17ktg"]
+radius = 0.9123153
+
+[node name="EnemyOobi" type="CharacterBody3D" node_paths=PackedStringArray("nav_agent", "find_path_timer", "attack_timer", "hit_box") groups=["enemy"]]
 script = ExtResource("1_uuvj6")
 nav_agent = NodePath("NavigationAgent3D")
 find_path_timer = NodePath("RefreshNavTimer")
+attack_timer = NodePath("AttackTimer")
+hit_box = NodePath("CustomHitBox/CollisionShape3D")
+
+[node name="character-oobi" parent="." instance=ExtResource("1_5ur70")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34422386, 0)
 shape = SubResource("CapsuleShape3D_uuvj6")
 
-[node name="character-oobi" parent="." instance=ExtResource("1_5ur70")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
-
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 avoidance_enabled = true
 radius = 3.0
-debug_enabled = true
+
+[node name="HealthComponent" type="Node" parent="." groups=["enemy"]]
+script = ExtResource("3_v4vrm")
+metadata/_custom_type_script = "uid://bx2vb67a5bdd1"
 
 [node name="RefreshNavTimer" type="Timer" parent="."]
 wait_time = 0.5
+
+[node name="AttackTimer" type="Timer" parent="."]
 
 [node name="AttackDetect" type="Area3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttackDetect"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4023491, -0.55010515)
-shape = SubResource("SphereShape3D_qwt2v")
+shape = SubResource("SphereShape3D_v4vrm")
 
 [node name="PlayerDetectBox" type="Area3D" parent="."]
+collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetectBox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_uuvj6")
 
+[node name="CustomHitBox" type="Area3D" parent="." node_paths=PackedStringArray("my_owner")]
+script = ExtResource("3_qwt2v")
+my_owner = NodePath("..")
+metadata/_custom_type_script = "uid://c065svh8f62c4"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CustomHitBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4023491, -0.55010515)
+shape = SubResource("SphereShape3D_qwt2v")
+
+[node name="CustomHurtBox" type="Area3D" parent="." node_paths=PackedStringArray("health_component", "my_owner")]
+script = ExtResource("5_uceqo")
+health_component = NodePath("../HealthComponent")
+my_owner = NodePath("..")
+metadata/_custom_type_script = "uid://dix3udrldd1v7"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CustomHurtBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_17ktg")
+
+[connection signal="no_health" from="HealthComponent" to="." method="_on_health_component_no_health"]
 [connection signal="timeout" from="RefreshNavTimer" to="." method="_on_refresh_nav_timer_timeout"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="body_entered" from="AttackDetect" to="." method="_on_attack_detect_body_entered"]
 [connection signal="body_exited" from="AttackDetect" to="." method="_on_attack_detect_body_exited"]
 [connection signal="body_entered" from="PlayerDetectBox" to="." method="_on_player_detect_box_body_entered"]

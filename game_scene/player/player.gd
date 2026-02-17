@@ -33,10 +33,10 @@ func handle_hori_movement(delta):
 		var accel = aerial_accel * delta * 10.0
 		var speed := hori_vel.length()
 		
-		## air strafing
+		## air strafing, splits parralel and perpendicular force
 		var vel_dir := hori_vel.normalized()
 		var dot := vel_dir.dot(input_vec)
-		var parallel := vel_dir * vel_dir.dot(input_vec)
+		var parallel := vel_dir * dot
 		var perpendicular := input_vec - parallel
 		
 		## applies forward / backward vel
@@ -45,7 +45,6 @@ func handle_hori_movement(delta):
 		
 		## applies strafing / left right vel
 		velocity += perpendicular * accel
-		
 
 
 func handle_jump():
@@ -61,3 +60,7 @@ func handle_gravity(delta):
 func convert_to_cam_rel_vec2(vector: Vector2) -> Vector3:
 	## converts vec2 to vec3 relative to cam
 	return cam.head.transform.basis * Vector3(vector.x, 0, vector.y)
+
+
+func _on_health_component_no_health(health: Variant) -> void:
+	get_tree().quit()

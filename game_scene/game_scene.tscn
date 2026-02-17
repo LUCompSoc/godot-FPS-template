@@ -24,9 +24,16 @@ glow_enabled = true
 vertices = PackedVector3Array(-0.75, 0.42548084, -13.5, 1.25, 0.42548084, -13.5, 1.25, 0.42548084, -99.5, -99.5, 0.42548084, -13, -0.75, 0.67548084, -13, -99.5, 0.42548084, -99.5, 6.25, 0.42548084, -13.5, 6.25, 0.42548084, -99.5, 8.25, 0.42548084, -7.75, 12, 0.42548084, -6, 12.5, 0.42548084, -6.75, 13.75, 0.42548084, -6.75, 8.5, 0.42548084, -13.25, 99.5, 0.42548084, -5.75, 99.5, 0.42548084, -99.5, 14.5, 0.42548084, -5.75, -0.75, 0.67548084, -9, 7.5, 2.4254808, -9, 7.5, 2.4254808, -12.5, -0.75, 0.67548084, -12.5, 2, 2.1754808, -9, 2, 2.1754808, -12.5, -99.5, 0.42548084, -8.25, -1, 0.42548084, -8.25, -0.75, 0.42548084, -7.75, 5.25, 0.42548084, 6, -99.5, 0.42548084, 19.25, -10.5, 0.42548084, 19.25, -10.25, 0.42548084, 17.5, 2.25, 0.42548084, 17.5, 7.25, 0.42548084, 7, 6.5, 0.42548084, 7, 2.75, 0.42548084, 18, 2.75, 0.42548084, 18.75, 8.25, 0.42548084, 5.75, 99.5, 0.42548084, 19, 10.5, 4.425481, -1.5, 10.5, 4.425481, -1, 11, 4.425481, -1.25, 11, 4.425481, -1.75, 6.75, 4.425481, 5, 6.75, 4.425481, 5.5, 7.25, 4.425481, 5.25, 7.25, 4.425481, 4.75, -9.5, 9.425481, 18.5, -9.5, 9.425481, 19.5, 1.5, 9.425481, 19.5, 1.5, 9.425481, 18.5, 2.25, 0.42548084, 20.75, 0.75, 0.42548084, 20.75, 1, 0.42548084, 99.5, 2.75, 0.42548084, 20.25, 99.5, 0.42548084, 99.5, -9, 0.42548084, 99.5, -8.75, 0.42548084, 20.75, -10.25, 0.42548084, 20.75, -99.5, 0.42548084, 99.5)
 polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 4, 3), PackedInt32Array(3, 5, 0), PackedInt32Array(0, 5, 2), PackedInt32Array(2, 7, 1), PackedInt32Array(1, 7, 6), PackedInt32Array(10, 9, 8), PackedInt32Array(10, 8, 11), PackedInt32Array(11, 8, 12), PackedInt32Array(11, 12, 13), PackedInt32Array(13, 12, 7), PackedInt32Array(13, 7, 14), PackedInt32Array(13, 15, 11), PackedInt32Array(12, 6, 7), PackedInt32Array(19, 21, 16), PackedInt32Array(16, 21, 20), PackedInt32Array(20, 21, 18), PackedInt32Array(20, 18, 17), PackedInt32Array(19, 23, 4), PackedInt32Array(4, 23, 22), PackedInt32Array(4, 22, 3), PackedInt32Array(19, 16, 23), PackedInt32Array(8, 9, 24), PackedInt32Array(24, 9, 25), PackedInt32Array(26, 28, 27), PackedInt32Array(24, 25, 23), PackedInt32Array(23, 25, 28), PackedInt32Array(23, 28, 22), PackedInt32Array(22, 28, 26), PackedInt32Array(25, 29, 28), PackedInt32Array(32, 31, 30), PackedInt32Array(32, 30, 33), PackedInt32Array(33, 30, 34), PackedInt32Array(34, 15, 33), PackedInt32Array(33, 15, 13), PackedInt32Array(33, 13, 35), PackedInt32Array(39, 38, 36), PackedInt32Array(36, 38, 37), PackedInt32Array(43, 42, 40), PackedInt32Array(40, 42, 41), PackedInt32Array(32, 29, 31), PackedInt32Array(31, 29, 25), PackedInt32Array(47, 46, 44), PackedInt32Array(44, 46, 45), PackedInt32Array(50, 49, 48), PackedInt32Array(48, 51, 50), PackedInt32Array(50, 51, 52), PackedInt32Array(52, 51, 35), PackedInt32Array(51, 33, 35), PackedInt32Array(55, 54, 53), PackedInt32Array(55, 53, 27), PackedInt32Array(27, 53, 26), PackedInt32Array(26, 53, 56), PackedInt32Array(54, 49, 53), PackedInt32Array(53, 49, 50)]
 
-[node name="GameScene" type="Node3D" node_paths=PackedStringArray("enemy_holder")]
+[node name="GameScene" type="Node3D" node_paths=PackedStringArray("enemy_holder", "player", "wave_timer")]
 script = ExtResource("1_7ps1j")
 enemy_holder = NodePath("BulletHolder")
+player = NodePath("Player")
+wave_timer = NodePath("WaveTimer")
+
+[node name="WaveTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_kdryc")
@@ -75,3 +82,5 @@ material = ExtResource("4_05euk")
 
 [node name="Player" parent="." instance=ExtResource("3_3kg8t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7474332, -1)
+
+[connection signal="timeout" from="WaveTimer" to="." method="_on_wave_timer_timeout"]

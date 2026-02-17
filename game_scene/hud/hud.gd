@@ -25,7 +25,7 @@ func update_pause_state(new_state = null):
 	pause_menu.visible = paused
 	get_tree().paused = paused
 	
-	## captures are releases the mouse
+	## captures and releases the mouse
 	if paused:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	else:

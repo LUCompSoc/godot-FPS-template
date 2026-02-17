@@ -31,13 +31,15 @@ window/stretch/mode="viewport"
 
 folder_colors={
 "res://assets/": "orange",
-"res://game_scene/": "purple"
+"res://custom_utilities/": "purple",
+"res://game_scene/": "blue"
 }
 
 [global_group]
 
 bullet_holder=""
 player=""
+enemy=""
 
 [input]
 
@@ -84,5 +86,4 @@ spawn={
 
 [physics]
 
-3d/physics_engine="Jolt Physics"
 3d/default_gravity=18.0

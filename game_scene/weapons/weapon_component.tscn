@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ctcfgyw8id15p"]
 
 [ext_resource type="Script" uid="uid://b5ceh0apot3gu" path="res://game_scene/weapons/weapon_component.gd" id="1_k2p6l"]
-[ext_resource type="PackedScene" uid="uid://5ns7oe7vfith" path="res://assets/weapons/blaster-d.glb" id="1_qpief"]
+[ext_resource type="PackedScene" uid="uid://5ns7oe7vfith" path="res://assets/weapons/guns/blaster-d.glb" id="1_qpief"]
 
 [node name="WeaponComponent" type="Node3D" node_paths=PackedStringArray("shooting_raycast", "muzzle_point")]
 script = ExtResource("1_k2p6l")
@@ -10,6 +10,9 @@ muzzle_point = NodePath("blaster-d2/MuzzlePoint")
 
 [node name="RayCast3D" type="RayCast3D" parent="."]
 target_position = Vector3(0, 0, -100)
+collision_mask = 5
+collide_with_areas = true
+collide_with_bodies = false
 
 [node name="blaster-d2" parent="." instance=ExtResource("1_qpief")]
 transform = Transform3D(0.69898677, 0.006887635, 0.03701428, -0.0037656806, 0.6975257, -0.058683883, -0.03746086, 0.058399826, 0.69655305, 0.3003632, -0.17939699, -0.3759825)

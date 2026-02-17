@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://bc3wdmnjvk2dm"]
+[gd_scene load_steps=10 format=3 uid="uid://bc3wdmnjvk2dm"]
 
 [ext_resource type="Script" uid="uid://bnpnl8o6k8utb" path="res://game_scene/player/player.gd" id="1_wytog"]
 [ext_resource type="PackedScene" uid="uid://bkbd0ixbryc6b" path="res://game_scene/hud/hud.tscn" id="2_bkdp7"]
 [ext_resource type="Script" uid="uid://dda3sl353gstx" path="res://game_scene/player/camera_3d.gd" id="2_vqmxq"]
 [ext_resource type="PackedScene" uid="uid://ctcfgyw8id15p" path="res://game_scene/weapons/weapon_component.tscn" id="3_o0ek1"]
+[ext_resource type="Script" uid="uid://dix3udrldd1v7" path="res://custom_utilities/custom_script/custom_hurtbox.gd" id="5_rnaaw"]
+[ext_resource type="Script" uid="uid://bx2vb67a5bdd1" path="res://custom_utilities/components/health_component.gd" id="6_3x3yx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_05hpe"]
 radius = 0.25
@@ -11,6 +13,10 @@ height = 1.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_o0ek1"]
 radius = 0.25
+height = 1.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rnaaw"]
+radius = 0.2
 height = 1.0
 
 [node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("cam") groups=["player"]]
@@ -37,7 +43,22 @@ head = NodePath("..")
 
 [node name="WeaponComponent" parent="Head/Camera3D" instance=ExtResource("3_o0ek1")]
 
+[node name="CustomHurtBox" type="Area3D" parent="." node_paths=PackedStringArray("health_component", "my_owner")]
+script = ExtResource("5_rnaaw")
+health_component = NodePath("../HealthComponent")
+my_owner = NodePath("..")
+metadata/_custom_type_script = "uid://dix3udrldd1v7"
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CustomHurtBox"]
+shape = SubResource("CapsuleShape3D_rnaaw")
+
 [node name="SubViewportContainer" type="CanvasLayer" parent="."]
 
 [node name="HUD" parent="SubViewportContainer" instance=ExtResource("2_bkdp7")]
 process_mode = 3
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("6_3x3yx")
+metadata/_custom_type_script = "uid://bx2vb67a5bdd1"
+
+[connection signal="no_health" from="HealthComponent" to="." method="_on_health_component_no_health"]

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5ns7oe7vfith"
-path="res://.godot/imported/blaster-d.glb-55a61caa0498fe4ca67c50c299f30f80.scn"
+path="res://.godot/imported/blaster-d.glb-815753f8770cb03e076e2eabf334fee5.scn"
 
 [deps]
 
-source_file="res://assets/weapons/blaster-d.glb"
-dest_files=["res://.godot/imported/blaster-d.glb-55a61caa0498fe4ca67c50c299f30f80.scn"]
+source_file="res://assets/weapons/guns/blaster-d.glb"
+dest_files=["res://.godot/imported/blaster-d.glb-815753f8770cb03e076e2eabf334fee5.scn"]
 
 [params]
 
